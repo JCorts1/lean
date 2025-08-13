@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lean - AI Powered Nutrition</title>
+    <link rel="stylesheet" href="styles/app.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="theme-dark">
+    <div id="app">
+        <header class="app-header">
+            <div class="header-container">
+                <div class="logo">
+                    <i class="fas fa-brain neon-icon"></i>
+                    <span class="logo-text">Lean</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#dashboard" class="nav-item active">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#goals" class="nav-item">
+                        <i class="fas fa-target"></i>
+                        <span>Goals</span>
+                    </a>
+                    <a href="#profile" class="nav-item">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Profile</span>
+                    </a>
+                </nav>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="logout-btn" id="logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="container">
+                <!-- Auth Screen -->
+                <div id="auth-screen" class="screen active">
+                    <div class="auth-container">
+                        <div class="auth-card">
+                            <div class="auth-header">
+                                <i class="fas fa-brain neon-icon-large"></i>
+                                <h1>Lean</h1>
+                                <p>AI-Powered Nutrition Tracking</p>
+                            </div>
+                            <div class="auth-form">
+                                <div class="form-tabs">
+                                    <button class="tab-btn active" data-tab="login">Login</button>
+                                    <button class="tab-btn" data-tab="register">Register</button>
+                                </div>
+                                <form id="login-form" class="tab-content active">
+                                    <div class="form-group">
+                                        <label for="login-email">Email</label>
+                                        <input type="email" id="login-email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="login-password">Password</label>
+                                        <input type="password" id="login-password" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <span>Sign In</span>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </form>
+                                <form id="register-form" class="tab-content">
+                                    <div class="form-group">
+                                        <label for="register-name">Full Name</label>
+                                        <input type="text" id="register-name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="register-email">Email</label>
+                                        <input type="email" id="register-email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="register-password">Password</label>
+                                        <input type="password" id="register-password" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="register-password-confirmation">Confirm Password</label>
+                                        <input type="password" id="register-password-confirmation" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <span>Create Account</span>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Screen -->
+                <div id="dashboard-screen" class="screen">
+                    <div class="dashboard-header">
+                        <h2>Today's Progress</h2>
+                        <div class="date-selector">
+                            <button class="btn btn-sm" id="prev-day"><i class="fas fa-chevron-left"></i></button>
+                            <span id="current-date" class="current-date">Today</span>
+                            <button class="btn btn-sm" id="next-day"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="progress-cards">
+                        <div class="progress-card">
+                            <div class="card-header">
+                                <i class="fas fa-fire"></i>
+                                <span>Calories</span>
+                            </div>
+                            <div class="progress-display">
+                                <div class="progress-circle" id="calories-progress">
+                                    <div class="progress-value">
+                                        <span class="current" id="calories-current">0</span>
+                                        <span class="separator">/</span>
+                                        <span class="goal" id="calories-goal">2000</span>
+                                    </div>
+                                </div>
+                                <div class="remaining" id="calories-remaining">2000 remaining</div>
+                            </div>
+                        </div>
+
+                        <div class="progress-card">
+                            <div class="card-header">
+                                <i class="fas fa-dumbbell"></i>
+                                <span>Protein</span>
+                            </div>
+                            <div class="progress-display">
+                                <div class="progress-circle" id="protein-progress">
+                                    <div class="progress-value">
+                                        <span class="current" id="protein-current">0</span>
+                                        <span class="separator">/</span>
+                                        <span class="goal" id="protein-goal">150</span>
+                                    </div>
+                                </div>
+                                <div class="remaining" id="protein-remaining">150g remaining</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-sections">
+                        <div class="meal-section" data-meal="breakfast">
+                            <div class="meal-header">
+                                <h3><i class="fas fa-sun"></i> Breakfast</h3>
+                                <button class="btn btn-sm add-food" data-meal="breakfast">
+                                    <i class="fas fa-plus"></i> Add Food
+                                </button>
+                            </div>
+                            <div class="food-list" id="breakfast-foods"></div>
+                        </div>
+
+                        <div class="meal-section" data-meal="lunch">
+                            <div class="meal-header">
+                                <h3><i class="fas fa-sun"></i> Lunch</h3>
+                                <button class="btn btn-sm add-food" data-meal="lunch">
+                                    <i class="fas fa-plus"></i> Add Food
+                                </button>
+                            </div>
+                            <div class="food-list" id="lunch-foods"></div>
+                        </div>
+
+                        <div class="meal-section" data-meal="dinner">
+                            <div class="meal-header">
+                                <h3><i class="fas fa-moon"></i> Dinner</h3>
+                                <button class="btn btn-sm add-food" data-meal="dinner">
+                                    <i class="fas fa-plus"></i> Add Food
+                                </button>
+                            </div>
+                            <div class="food-list" id="dinner-foods"></div>
+                        </div>
+
+                        <div class="meal-section" data-meal="preworkout">
+                            <div class="meal-header">
+                                <h3><i class="fas fa-running"></i> Pre-Workout</h3>
+                                <button class="btn btn-sm add-food" data-meal="preworkout">
+                                    <i class="fas fa-plus"></i> Add Food
+                                </button>
+                            </div>
+                            <div class="food-list" id="preworkout-foods"></div>
+                        </div>
+
+                        <div class="meal-section" data-meal="postworkout">
+                            <div class="meal-header">
+                                <h3><i class="fas fa-medal"></i> Post-Workout</h3>
+                                <button class="btn btn-sm add-food" data-meal="postworkout">
+                                    <i class="fas fa-plus"></i> Add Food
+                                </button>
+                            </div>
+                            <div class="food-list" id="postworkout-foods"></div>
+                        </div>
+
+                        <div class="meal-section" data-meal="snacks">
+                            <div class="meal-header">
+                                <h3><i class="fas fa-cookie-bite"></i> Snacks</h3>
+                                <button class="btn btn-sm add-food" data-meal="snacks">
+                                    <i class="fas fa-plus"></i> Add Food
+                                </button>
+                            </div>
+                            <div class="food-list" id="snacks-foods"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals Screen -->
+                <div id="goals-screen" class="screen">
+                    <div class="goals-header">
+                        <h2>Nutrition Goals</h2>
+                        <p>Set your daily calorie and protein targets</p>
+                    </div>
+                    <div class="goals-form-container">
+                        <form id="goals-form" class="goals-form">
+                            <div class="form-group">
+                                <label for="daily-calories">Daily Calories Goal</label>
+                                <input type="number" id="daily-calories" min="1000" max="5000" step="50" required>
+                                <small>Recommended: 1800-2500 calories/day</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="daily-protein">Daily Protein Goal (grams)</label>
+                                <input type="number" id="daily-protein" min="50" max="300" step="5" required>
+                                <small>Recommended: 1.6-2.2g per kg body weight</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <span>Update Goals</span>
+                                <i class="fas fa-save"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Profile Screen -->
+                <div id="profile-screen" class="screen">
+                    <div class="profile-header">
+                        <h2>Profile Settings</h2>
+                    </div>
+                    <div class="profile-form-container">
+                        <form id="profile-form" class="profile-form">
+                            <div class="form-group">
+                                <label for="profile-name">Full Name</label>
+                                <input type="text" id="profile-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-email">Email</label>
+                                <input type="email" id="profile-email" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <span>Update Profile</span>
+                                <i class="fas fa-save"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Food Modal -->
+        <div id="food-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Food</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <form id="food-form" class="modal-body">
+                    <div class="form-group">
+                        <label for="food-name">Food Name</label>
+                        <input type="text" id="food-name" required placeholder="e.g. Grilled Chicken Breast">
+                    </div>
+                    <div class="form-group">
+                        <label for="food-calories">Calories</label>
+                        <input type="number" id="food-calories" required min="0" placeholder="250">
+                    </div>
+                    <div class="form-group">
+                        <label for="food-protein">Protein (grams)</label>
+                        <input type="number" id="food-protein" step="0.1" required min="0" placeholder="25.5">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span>Add Food</span>
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.13.6/underscore-min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/backbone.js/1.4.0/backbone-min.js"></script>
+    
+    <!-- CoffeeScript compiled files -->
+    <script src="js/app.js"></script>
+</body>
+</html>
