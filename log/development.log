@@ -926,3 +926,26 @@ Processing by FrontendController#index as */*
 Completed 200 OK in 0ms (Views: 0.3ms | ActiveRecord: 0.0ms | Allocations: 272)
 
 
+Started POST "/api/v1/login" for ::1 at 2025-08-13 12:12:11 +0200
+Processing by Api::V1::SessionsController#create as */*
+  Parameters: {"email"=>"test@example.com", "password"=>"[FILTERED]", "session"=>{"email"=>"test@example.com", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "test@example.com"], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/sessions_controller.rb:3:in `create'
+Completed 200 OK in 270ms (Views: 0.2ms | ActiveRecord: 0.2ms | Allocations: 645)
+
+
+Started GET "/api/v1/food_logs" for ::1 at 2025-08-13 12:12:25 +0200
+Processing by Api::V1::FoodLogsController#index as */*
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:12:in `current_user'
+  [1m[36mFoodLog Sum (2.9ms)[0m  [1m[34mSELECT SUM("food_logs"."calories") FROM "food_logs" WHERE "food_logs"."user_id" = ? AND "food_logs"."logged_at" BETWEEN ? AND ?[0m  [["user_id", 1], ["logged_at", "2025-08-13 00:00:00"], ["logged_at", "2025-08-13 23:59:59.999999"]]
+  ↳ app/controllers/api/v1/food_logs_controller.rb:10:in `index'
+  [1m[36mFoodLog Sum (0.0ms)[0m  [1m[34mSELECT SUM("food_logs"."protein") FROM "food_logs" WHERE "food_logs"."user_id" = ? AND "food_logs"."logged_at" BETWEEN ? AND ?[0m  [["user_id", 1], ["logged_at", "2025-08-13 00:00:00"], ["logged_at", "2025-08-13 23:59:59.999999"]]
+  ↳ app/controllers/api/v1/food_logs_controller.rb:11:in `index'
+  [1m[36mGoal Load (0.1ms)[0m  [1m[34mSELECT "goals".* FROM "goals" WHERE "goals"."user_id" = ? ORDER BY "goals"."id" DESC LIMIT ?[0m  [["user_id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/food_logs_controller.rb:14:in `index'
+  [1m[36mFoodLog Load (0.0ms)[0m  [1m[34mSELECT "food_logs".* FROM "food_logs" WHERE "food_logs"."user_id" = ? AND "food_logs"."logged_at" BETWEEN ? AND ?[0m  [["user_id", 1], ["logged_at", "2025-08-13 00:00:00"], ["logged_at", "2025-08-13 23:59:59.999999"]]
+  ↳ app/controllers/api/v1/food_logs_controller.rb:17:in `map'
+Completed 200 OK in 8ms (Views: 0.2ms | ActiveRecord: 3.1ms | Allocations: 3813)
+
+
